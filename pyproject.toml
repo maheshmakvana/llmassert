@@ -1,0 +1,144 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llmassert"
+version = "0.1.0"
+description = "pytest-native semantic assertions for LLM and generative AI applications. No servers. No SaaS. Works with OpenAI, Anthropic, LiteLLM and any LLM client."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+
+keywords = [
+  "llm",
+  "llm testing",
+  "llm assertions",
+  "llm evaluation",
+  "pytest",
+  "pytest plugin",
+  "ai testing",
+  "generative ai",
+  "semantic testing",
+  "semantic assertions",
+  "openai",
+  "anthropic",
+  "langchain",
+  "hallucination detection",
+  "prompt testing",
+  "rag testing",
+  "agent testing",
+  "ai quality assurance",
+  "machine learning testing",
+  "golden baseline",
+  "regression testing",
+  "gpt testing",
+  "claude testing",
+  "genai testing",
+  "llm quality",
+]
+
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Testing",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Framework :: Pytest",
+  "Typing :: Typed",
+]
+
+authors = [
+  { name = "llmassert contributors" },
+]
+
+dependencies = []
+
+[project.optional-dependencies]
+local = [
+  "sentence-transformers>=2.7.0",
+]
+openai = [
+  "openai>=1.0.0",
+]
+tiktoken = [
+  "tiktoken>=0.5.0",
+]
+pydantic = [
+  "pydantic>=2.0.0",
+]
+jsonschema = [
+  "jsonschema>=4.0.0",
+]
+judge = [
+  "transformers>=4.40.0",
+  "torch>=2.0.0",
+]
+all = [
+  "sentence-transformers>=2.7.0",
+  "openai>=1.0.0",
+  "tiktoken>=0.5.0",
+  "pydantic>=2.0.0",
+  "jsonschema>=4.0.0",
+]
+dev = [
+  "pytest>=7.0.0",
+  "pytest-cov",
+  "sentence-transformers>=2.7.0",
+  "pydantic>=2.0.0",
+  "openai>=1.0.0",
+  "ruff",
+  "mypy",
+]
+
+[project.urls]
+Homepage      = "https://github.com/llmassert/llmassert"
+Documentation = "https://github.com/llmassert/llmassert#readme"
+Repository    = "https://github.com/llmassert/llmassert"
+"Bug Tracker" = "https://github.com/llmassert/llmassert/issues"
+Changelog     = "https://github.com/llmassert/llmassert/blob/main/CHANGELOG.md"
+
+[project.entry-points."pytest11"]
+llmassert = "llmassert.plugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["llmassert"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "llmassert/",
+  "tests/",
+  "README.md",
+  "LICENSE",
+  "CHANGELOG.md",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+strict = false
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+markers = [
+  "llm: LLM semantic tests (may call embedding APIs)",
+  "llm_slow: slow tests using local judge model inference",
+]
