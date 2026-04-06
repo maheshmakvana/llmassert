@@ -26,7 +26,7 @@ class LocalJudge:
     Parameters
     ----------
     model : str | None
-        Local model identifier. Defaults to LLMASSERT_JUDGE_MODEL env var
+        Local model identifier. Defaults to SEMANTICHECK_JUDGE_MODEL env var
         or "Qwen/Qwen2.5-0.5B-Instruct".
     threshold : float
         Default pass threshold (0–1). Default 0.7.
@@ -49,7 +49,7 @@ class LocalJudge:
         threshold: float = 0.7,
         backend: str = "auto",
     ) -> None:
-        self.model = model or os.environ.get("LLMASSERT_JUDGE_MODEL", "Qwen/Qwen2.5-0.5B-Instruct")
+        self.model = model or os.environ.get("SEMANTICHECK_JUDGE_MODEL", "Qwen/Qwen2.5-0.5B-Instruct")
         self.threshold = threshold
         self.backend = backend
         self._pipeline = None
@@ -107,8 +107,8 @@ class LocalJudge:
         return JudgeResult(passed=score >= threshold, score=score, reasoning=reasoning, method="local_model")
 
     def _eval_embeddings(self, response: str, criterion: str, threshold: float) -> JudgeResult:
-        from llmassert._embed import embed_text
-        from llmassert.assertions.intent import _cosine_similarity
+        from semanticheck._embed import embed_text
+        from semanticheck.assertions.intent import _cosine_similarity
         score = _cosine_similarity(embed_text(response), embed_text(criterion))
         return JudgeResult(
             passed=score >= threshold,

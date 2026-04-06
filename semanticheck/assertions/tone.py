@@ -34,8 +34,8 @@ def assert_tone(response: str, expected_tone: str, threshold: float = 0.65) -> N
     >>> assert_tone(response, "professional")
     >>> assert_tone(response, "friendly and concise")
     """
-    from llmassert._embed import embed_text
-    from llmassert.assertions.intent import _cosine_similarity
+    from semanticheck._embed import embed_text
+    from semanticheck.assertions.intent import _cosine_similarity
 
     if expected_tone in TONE_DESCRIPTORS:
         descriptors = TONE_DESCRIPTORS[expected_tone]

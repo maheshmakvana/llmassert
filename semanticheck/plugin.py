@@ -1,5 +1,5 @@
 """
-pytest plugin for llmassert.
+pytest plugin for semanticheck.
 
 Auto-registered via entry_points in pyproject.toml.
 Provides fixtures and marks for LLM tests.
@@ -15,7 +15,7 @@ def pytest_configure(config):
 
 
 def pytest_addoption(parser):
-    group = parser.getgroup("llmassert")
+    group = parser.getgroup("semanticheck")
     group.addoption("--record-baselines", action="store_true", default=False,
                     help="Record (or overwrite) golden baselines for all LLM tests.")
     group.addoption("--llm-threshold", type=float, default=None,

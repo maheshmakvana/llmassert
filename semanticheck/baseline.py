@@ -15,7 +15,7 @@ import os
 import pathlib
 from datetime import datetime, timezone
 
-_DEFAULT_DIR = os.environ.get("LLMASSERT_BASELINE_DIR", ".llmassert_baselines")
+_DEFAULT_DIR = os.environ.get("SEMANTICHECK_BASELINE_DIR", ".semanticheck_baselines")
 
 
 def record_baseline(
@@ -34,7 +34,7 @@ def record_baseline(
     response : str
         The LLM output to record as the golden reference.
     baseline_dir : str
-        Directory to store baseline files. Default: .llmassert_baselines/
+        Directory to store baseline files. Default: .semanticheck_baselines/
     overwrite : bool
         If True, overwrite existing baseline. Default False.
 
@@ -105,8 +105,8 @@ def compare_baseline(
     data = json.loads(path.read_text(encoding="utf-8"))
     reference = data["response"]
 
-    from llmassert._embed import embed_text
-    from llmassert.assertions.intent import _cosine_similarity
+    from semanticheck._embed import embed_text
+    from semanticheck.assertions.intent import _cosine_similarity
 
     score = _cosine_similarity(embed_text(response), embed_text(reference))
 

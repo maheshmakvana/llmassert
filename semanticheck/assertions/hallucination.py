@@ -24,8 +24,8 @@ def assert_no_hallucination(
     --------
     >>> assert_no_hallucination(response, ["Python was created by Guido van Rossum"])
     """
-    from llmassert._embed import embed_text
-    from llmassert.assertions.intent import _cosine_similarity
+    from semanticheck._embed import embed_text
+    from semanticheck.assertions.intent import _cosine_similarity
 
     response_vec = embed_text(response)
     contradictions = []

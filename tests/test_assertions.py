@@ -1,19 +1,19 @@
 """
-llmassert test suite — uses the hash-based fallback embedder (no external deps).
-Set LLMASSERT_EMBED_BACKEND=fallback to avoid needing sentence-transformers in CI.
+semanticheck test suite — uses the hash-based fallback embedder (no external deps).
+Set SEMANTICHECK_EMBED_BACKEND=fallback to avoid needing sentence-transformers in CI.
 """
 
 import os
 import pytest
 
-os.environ.setdefault("LLMASSERT_EMBED_BACKEND", "fallback")
+os.environ.setdefault("SEMANTICHECK_EMBED_BACKEND", "fallback")
 
-from llmassert.assertions.budget import assert_token_budget
-from llmassert.assertions.pii import assert_no_pii, PIIMatch
-from llmassert.assertions.readability import assert_readability
-from llmassert.assertions.sentiment import assert_sentiment
-from llmassert.assertions.language import assert_language
-from llmassert.assertions.schema import assert_schema
+from semanticheck.assertions.budget import assert_token_budget
+from semanticheck.assertions.pii import assert_no_pii, PIIMatch
+from semanticheck.assertions.readability import assert_readability
+from semanticheck.assertions.sentiment import assert_sentiment
+from semanticheck.assertions.language import assert_language
+from semanticheck.assertions.schema import assert_schema
 
 
 # ── Token budget ─────────────────────────────────────────────────────────────

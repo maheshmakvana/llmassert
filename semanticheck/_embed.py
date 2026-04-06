@@ -1,12 +1,12 @@
 """
-Embedding backend for llmassert.
+Embedding backend for semanticheck.
 
 Priority order (auto-detected):
   1. sentence-transformers (local, free, fast) — recommended
   2. openai embeddings (requires OPENAI_API_KEY)
   3. hash-based fallback (no deps, smoke tests only)
 
-Set LLMASSERT_EMBED_BACKEND=openai|local|fallback to force a backend.
+Set SEMANTICHECK_EMBED_BACKEND=openai|local|fallback to force a backend.
 """
 
 from __future__ import annotations
@@ -15,8 +15,8 @@ import hashlib
 import math
 from functools import lru_cache
 
-_BACKEND_ENV = "LLMASSERT_EMBED_BACKEND"
-_MODEL_ENV = "LLMASSERT_EMBED_MODEL"
+_BACKEND_ENV = "SEMANTICHECK_EMBED_BACKEND"
+_MODEL_ENV = "SEMANTICHECK_EMBED_MODEL"
 _DEFAULT_LOCAL_MODEL = "all-MiniLM-L6-v2"
 _DEFAULT_OPENAI_MODEL = "text-embedding-3-small"
 
@@ -53,7 +53,7 @@ def _embed_local(text: str) -> tuple[float, ...]:
         raise ImportError(
             "sentence-transformers not installed.\n"
             "  pip install sentence-transformers\n"
-            "  Or set LLMASSERT_EMBED_BACKEND=openai"
+            "  Or set SEMANTICHECK_EMBED_BACKEND=openai"
         )
     model_name = os.environ.get(_MODEL_ENV, _DEFAULT_LOCAL_MODEL)
     model = _get_local_model(model_name)
@@ -74,7 +74,7 @@ def _embed_openai(text: str) -> tuple[float, ...]:
         raise ImportError("openai not installed. pip install openai")
     api_key = os.environ.get("OPENAI_API_KEY")
     if not api_key:
-        raise RuntimeError("OPENAI_API_KEY not set. Set it or use LLMASSERT_EMBED_BACKEND=local")
+        raise RuntimeError("OPENAI_API_KEY not set. Set it or use SEMANTICHECK_EMBED_BACKEND=local")
     model = os.environ.get(_MODEL_ENV, _DEFAULT_OPENAI_MODEL)
     client = openai.OpenAI(api_key=api_key)
     result = client.embeddings.create(input=[text], model=model)

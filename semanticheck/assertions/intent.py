@@ -1,7 +1,7 @@
 """assert_intent: Check that an LLM response addresses the expected intent."""
 
 from __future__ import annotations
-from llmassert._embed import embed_text
+from semanticheck._embed import embed_text
 
 
 def assert_intent(

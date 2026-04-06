@@ -25,8 +25,8 @@ def assert_similar_to(response: str, reference: str, threshold: float = 0.80) ->
     --------
     >>> assert_similar_to(response, "The capital of France is Paris.")
     """
-    from llmassert._embed import embed_text
-    from llmassert.assertions.intent import _cosine_similarity
+    from semanticheck._embed import embed_text
+    from semanticheck.assertions.intent import _cosine_similarity
 
     score = _cosine_similarity(embed_text(response), embed_text(reference))
     if score < threshold:

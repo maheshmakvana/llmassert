@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "llmassert"
+name = "semanticheck"
 version = "0.1.0"
 description = "pytest-native semantic assertions for LLM and generative AI applications. No servers. No SaaS. Works with OpenAI, Anthropic, LiteLLM and any LLM client."
 readme = "README.md"
@@ -58,7 +58,7 @@ classifiers = [
 ]
 
 authors = [
-  { name = "llmassert contributors" },
+  { name = "semanticheck contributors" },
 ]
 
 dependencies = []
@@ -101,21 +101,21 @@ dev = [
 ]
 
 [project.urls]
-Homepage      = "https://github.com/llmassert/llmassert"
-Documentation = "https://github.com/llmassert/llmassert#readme"
-Repository    = "https://github.com/llmassert/llmassert"
-"Bug Tracker" = "https://github.com/llmassert/llmassert/issues"
-Changelog     = "https://github.com/llmassert/llmassert/blob/main/CHANGELOG.md"
+Homepage      = "https://github.com/semanticheck/semanticheck"
+Documentation = "https://github.com/semanticheck/semanticheck#readme"
+Repository    = "https://github.com/semanticheck/semanticheck"
+"Bug Tracker" = "https://github.com/semanticheck/semanticheck/issues"
+Changelog     = "https://github.com/semanticheck/semanticheck/blob/main/CHANGELOG.md"
 
 [project.entry-points."pytest11"]
-llmassert = "llmassert.plugin"
+semanticheck = "semanticheck.plugin"
 
 [tool.hatch.build.targets.wheel]
-packages = ["llmassert"]
+packages = ["semanticheck"]
 
 [tool.hatch.build.targets.sdist]
 include = [
-  "llmassert/",
+  "semanticheck/",
   "tests/",
   "README.md",
   "LICENSE",

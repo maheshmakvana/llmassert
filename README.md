@@ -1,32 +1,32 @@
-# llmassert
+# semanticheck
 
 **pytest-native semantic assertions for LLM and generative AI applications.**
 
 No servers. No SaaS. No config. Works with OpenAI, Anthropic, LiteLLM, or any LLM client.
 
-[![PyPI](https://img.shields.io/pypi/v/llmassert)](https://pypi.org/project/llmassert/)
-[![Python](https://img.shields.io/pypi/pyversions/llmassert)](https://pypi.org/project/llmassert/)
+[![PyPI](https://img.shields.io/pypi/v/semanticheck)](https://pypi.org/project/semanticheck/)
+[![Python](https://img.shields.io/pypi/pyversions/semanticheck)](https://pypi.org/project/semanticheck/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![CI](https://github.com/llmassert/llmassert/actions/workflows/ci.yml/badge.svg)](https://github.com/llmassert/llmassert/actions)
+[![CI](https://github.com/semanticheck/semanticheck/actions/workflows/ci.yml/badge.svg)](https://github.com/semanticheck/semanticheck/actions)
 
 ---
 
 ## Installation
 
 ```bash
-pip install llmassert
+pip install semanticheck
 ```
 
 With local embeddings (recommended, no API cost):
 
 ```bash
-pip install "llmassert[local]"
+pip install "semanticheck[local]"
 ```
 
 With OpenAI embeddings:
 
 ```bash
-pip install "llmassert[openai]"
+pip install "semanticheck[openai]"
 ```
 
 ---
@@ -34,7 +34,7 @@ pip install "llmassert[openai]"
 ## Quick Start
 
 ```python
-from llmassert import assert_intent, assert_tone, assert_no_hallucination, assert_no_pii
+from semanticheck import assert_intent, assert_tone, assert_no_hallucination, assert_no_pii
 
 def test_customer_support_reply():
     response = my_llm("Help me reset my password")
@@ -67,7 +67,7 @@ def test_customer_support_reply():
 ## Baseline Regression Testing
 
 ```python
-from llmassert import record_baseline, compare_baseline
+from semanticheck import record_baseline, compare_baseline
 
 def test_summarizer_regression(llm_record):
     response = my_summarizer(article)
@@ -91,7 +91,7 @@ pytest                      # compare against them
 Use a local model as a judge — zero API cost in CI:
 
 ```python
-from llmassert import LocalJudge
+from semanticheck import LocalJudge
 
 judge = LocalJudge()  # uses Qwen2.5-0.5B by default
 result = judge.evaluate(
@@ -106,7 +106,7 @@ print(result.score, result.reasoning)
 
 ## pytest Plugin
 
-llmassert auto-registers as a pytest plugin. Available flags:
+semanticheck auto-registers as a pytest plugin. Available flags:
 
 ```bash
 pytest --skip-llm           # skip all @pytest.mark.llm tests
@@ -127,15 +127,15 @@ Available markers:
 
 | Backend | How to activate | Cost |
 |---|---|---|
-| sentence-transformers | `pip install llmassert[local]` | Free |
+| sentence-transformers | `pip install semanticheck[local]` | Free |
 | OpenAI | Set `OPENAI_API_KEY` | Per token |
-| Hash fallback | `LLMASSERT_EMBED_BACKEND=fallback` | Free (smoke tests only) |
+| Hash fallback | `SEMANTICHECK_EMBED_BACKEND=fallback` | Free (smoke tests only) |
 
 Override via env vars:
 
 ```bash
-LLMASSERT_EMBED_BACKEND=openai
-LLMASSERT_EMBED_MODEL=text-embedding-3-large
+SEMANTICHECK_EMBED_BACKEND=openai
+SEMANTICHECK_EMBED_MODEL=text-embedding-3-large
 ```
 
 ---
