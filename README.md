@@ -67,8 +67,10 @@ def test_customer_support_reply():
 ## Baseline Regression Testing
 
 ```python
+import pytest
 from semanticheck import record_baseline, compare_baseline
 
+@pytest.mark.llm
 def test_summarizer_regression(llm_record):
     response = my_summarizer(article)
     if llm_record:
@@ -80,8 +82,20 @@ def test_summarizer_regression(llm_record):
 Run with:
 
 ```bash
-pytest --record-baselines   # record golden baselines
-pytest                      # compare against them
+pytest --record-baselines                 # record golden baselines
+pytest                                    # compare against them
+pytest --baseline-dir ./.baselines/llm    # choose baseline directory (recommended for monorepos)
+```
+
+Recommended ergonomic version (auto baseline naming via `nodeid`):
+
+```python
+import pytest
+
+@pytest.mark.llm
+def test_summarizer_regression(llm_baseline):
+    response = my_summarizer(article)
+    llm_baseline.check(response, threshold=0.85)
 ```
 
 ---

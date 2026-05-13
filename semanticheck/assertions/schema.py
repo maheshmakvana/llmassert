@@ -1,6 +1,7 @@
 """assert_schema: Validate that an LLM response conforms to a JSON schema or Pydantic model."""
 
 from __future__ import annotations
+
 import json
 from typing import Any
 
@@ -48,6 +49,20 @@ def assert_schema(response: str, schema: Any) -> Any:
         except ImportError:
             _validate_simple(data, schema)
         except Exception as e:
+            ValidationError = None
+            try:
+                from jsonschema.exceptions import ValidationError as _ValidationError
+
+                ValidationError = _ValidationError
+            except Exception:
+                ValidationError = None
+
+            if ValidationError is not None and isinstance(e, ValidationError) and e.validator == "required":
+                missing_key = None
+                if isinstance(e.validator_value, list) and e.validator_value:
+                    missing_key = e.validator_value[0]
+                if missing_key:
+                    raise AssertionError(f"Missing required field: {missing_key!r}")
             raise AssertionError(f"JSON Schema validation error.\n  Error: {e}")
         return data
 
@@ -63,12 +78,18 @@ def _is_pydantic(obj: Any) -> bool:
 
 
 def _validate_simple(data: Any, schema: dict) -> None:
-    type_map = {
-        "object": dict, "array": list, "string": str,
-        "number": (int, float), "integer": int, "boolean": bool, "null": type(None),
+    type_map: dict[str, type[Any] | tuple[type[Any], ...]] = {
+        "object": dict,
+        "array": list,
+        "string": str,
+        "number": (int, float),
+        "integer": int,
+        "boolean": bool,
+        "null": type(None),
     }
     if t := schema.get("type"):
-        if not isinstance(data, type_map.get(t, object)):
+        expected = type_map.get(t)
+        if expected is not None and not isinstance(data, expected):
             raise AssertionError(f"Expected type {t!r}, got {type(data).__name__!r}")
     if isinstance(data, dict):
         for key in schema.get("required", []):

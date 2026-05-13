@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.0] — 2026-05-13
+
+### Added
+- `--baseline-dir` pytest flag for controlling baseline storage location
+- `llm_baseline_dir`, `llm_baseline_name`, and `llm_baseline` fixtures for baseline workflows
+
+### Changed
+- Baseline directory defaulting is now lazy (env/CLI changes apply reliably)
+- Baseline filenames are shortened + hashed when too long (Windows-friendly)
+
 ## [0.1.0] — 2026-04-06
 
 ### Added
