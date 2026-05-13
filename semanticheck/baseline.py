@@ -10,18 +10,25 @@ Usage:
 """
 
 from __future__ import annotations
+
+import hashlib
 import json
 import os
 import pathlib
 from datetime import datetime, timezone
 
-_DEFAULT_DIR = os.environ.get("SEMANTICHECK_BASELINE_DIR", ".semanticheck_baselines")
+_DEFAULT_BASELINE_DIR = ".semanticheck_baselines"
+_MAX_BASELINE_STEM_LEN = 120
+
+
+def _default_baseline_dir() -> str:
+    return os.environ.get("SEMANTICHECK_BASELINE_DIR", _DEFAULT_BASELINE_DIR)
 
 
 def record_baseline(
     name: str,
     response: str,
-    baseline_dir: str = _DEFAULT_DIR,
+    baseline_dir: str | None = None,
     overwrite: bool = False,
 ) -> pathlib.Path:
     """
@@ -43,7 +50,8 @@ def record_baseline(
     pathlib.Path
         Path to the saved baseline file.
     """
-    path = _baseline_path(name, baseline_dir)
+    resolved_dir = baseline_dir or _default_baseline_dir()
+    path = _baseline_path(name, resolved_dir)
     path.parent.mkdir(parents=True, exist_ok=True)
 
     if path.exists() and not overwrite:
@@ -66,7 +74,7 @@ def compare_baseline(
     name: str,
     response: str,
     threshold: float = 0.82,
-    baseline_dir: str = _DEFAULT_DIR,
+    baseline_dir: str | None = None,
     auto_record: bool = False,
 ) -> float:
     """
@@ -90,11 +98,12 @@ def compare_baseline(
     float
         The cosine similarity score.
     """
-    path = _baseline_path(name, baseline_dir)
+    resolved_dir = baseline_dir or _default_baseline_dir()
+    path = _baseline_path(name, resolved_dir)
 
     if not path.exists():
         if auto_record:
-            record_baseline(name, response, baseline_dir)
+            record_baseline(name, response, baseline_dir=resolved_dir)
             return 1.0
         raise FileNotFoundError(
             f"No baseline found for {name!r}.\n"
@@ -125,4 +134,10 @@ def compare_baseline(
 
 def _baseline_path(name: str, baseline_dir: str) -> pathlib.Path:
     safe_name = "".join(c if c.isalnum() or c in "-_" else "_" for c in name)
+
+    if len(safe_name) > _MAX_BASELINE_STEM_LEN:
+        digest = hashlib.sha1(safe_name.encode("utf-8")).hexdigest()[:12]
+        prefix = safe_name[:80].rstrip("_-")
+        safe_name = f"{prefix}-{digest}"
+
     return pathlib.Path(baseline_dir) / f"{safe_name}.json"

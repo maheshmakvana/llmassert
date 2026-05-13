@@ -1,6 +1,7 @@
 """assert_language: Assert that an LLM response is in the expected language."""
 
 from __future__ import annotations
+
 import re
 
 _LANG_PATTERNS: dict[str, list[str]] = {

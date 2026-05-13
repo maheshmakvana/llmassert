@@ -1,6 +1,7 @@
 """assert_readability: Assert Flesch-Kincaid readability score. Zero dependencies."""
 
 from __future__ import annotations
+
 import re
 
 _PRESETS = {

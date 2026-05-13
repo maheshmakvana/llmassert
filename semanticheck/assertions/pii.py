@@ -1,6 +1,7 @@
 """assert_no_pii: Detect PII leakage in LLM responses via regex. Zero dependencies."""
 
 from __future__ import annotations
+
 import re
 from dataclasses import dataclass
 

@@ -10,9 +10,10 @@ Set SEMANTICHECK_EMBED_BACKEND=openai|local|fallback to force a backend.
 """
 
 from __future__ import annotations
-import os
+
 import hashlib
 import math
+import os
 from functools import lru_cache
 
 _BACKEND_ENV = "SEMANTICHECK_EMBED_BACKEND"

@@ -23,10 +23,24 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install -e ".[dev]"
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+          python -m pip install build twine
 
       - name: Run tests
         env:
-          LLMASSERT_EMBED_BACKEND: fallback
+          SEMANTICHECK_EMBED_BACKEND: fallback
         run: |
           pytest --tb=short -v
+
+      - name: Lint
+        run: python -m ruff check .
+
+      - name: Type check
+        run: python -m mypy semanticheck
+
+      - name: Build distribution
+        run: python -m build
+
+      - name: Verify distribution metadata
+        run: python -m twine check dist/*

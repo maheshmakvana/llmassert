@@ -4,17 +4,17 @@ Set SEMANTICHECK_EMBED_BACKEND=fallback to avoid needing sentence-transformers i
 """
 
 import os
+
 import pytest
 
 os.environ.setdefault("SEMANTICHECK_EMBED_BACKEND", "fallback")
 
 from semanticheck.assertions.budget import assert_token_budget
-from semanticheck.assertions.pii import assert_no_pii, PIIMatch
-from semanticheck.assertions.readability import assert_readability
-from semanticheck.assertions.sentiment import assert_sentiment
 from semanticheck.assertions.language import assert_language
+from semanticheck.assertions.pii import assert_no_pii
+from semanticheck.assertions.readability import assert_readability
 from semanticheck.assertions.schema import assert_schema
-
+from semanticheck.assertions.sentiment import assert_sentiment
 
 # ── Token budget ─────────────────────────────────────────────────────────────
 

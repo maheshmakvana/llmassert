@@ -7,8 +7,10 @@ no local model is available.
 """
 
 from __future__ import annotations
+
 import os
 from dataclasses import dataclass
+from typing import Any
 
 
 @dataclass
@@ -52,7 +54,7 @@ class LocalJudge:
         self.model = model or os.environ.get("SEMANTICHECK_JUDGE_MODEL", "Qwen/Qwen2.5-0.5B-Instruct")
         self.threshold = threshold
         self.backend = backend
-        self._pipeline = None
+        self._pipeline: Any = None
 
     def evaluate(self, response: str, criterion: str, threshold: float | None = None) -> JudgeResult:
         """
