@@ -1,3 +1,5 @@
+![llmassert Banner](assets/images/banner.svg)
+
 # semanticheck
 
 **pytest-native semantic assertions for LLM and generative AI applications.**

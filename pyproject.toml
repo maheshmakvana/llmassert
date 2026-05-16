@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "semanticheck"
-version = "0.2.4"
+version = "0.2.5"
 description = "pytest-native semantic assertions for LLM and generative AI applications. No servers. No SaaS. Works with OpenAI, Anthropic, LiteLLM and any LLM client."
 readme = "README.md"
 license = { text = "MIT" }
