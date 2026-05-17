@@ -136,7 +136,7 @@ def _baseline_path(name: str, baseline_dir: str) -> pathlib.Path:
     safe_name = "".join(c if c.isalnum() or c in "-_" else "_" for c in name)
 
     if len(safe_name) > _MAX_BASELINE_STEM_LEN:
-        digest = hashlib.sha1(safe_name.encode("utf-8")).hexdigest()[:12]
+        digest = hashlib.sha256(safe_name.encode("utf-8")).hexdigest()[:12]
         prefix = safe_name[:80].rstrip("_-")
         safe_name = f"{prefix}-{digest}"
 

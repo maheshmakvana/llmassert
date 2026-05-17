@@ -18,7 +18,7 @@ from semanticheck.assertions.tone import assert_tone
 from semanticheck.baseline import compare_baseline, record_baseline
 from semanticheck.judge import LocalJudge
 
-__version__ = "0.2.0"
+__version__ = "0.2.7"
 __all__ = [
     "assert_intent",
     "assert_tone",
